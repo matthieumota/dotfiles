@@ -82,6 +82,9 @@ curl -fsSL https://opencode.ai/v2/install | bash
 curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 curl -fsSL https://claude.ai/install.sh | bash
 
+# Laravel CLI
+curl -fsSL https://laravel.com/install.sh | LARAVEL_CLI_NO_MODIFY_PATH=1 sh
+
 # Terminal browser
 curl -fsSL https://terminal-browser.sh/install | bash
 
@@ -89,9 +92,6 @@ curl -fsSL https://terminal-browser.sh/install | bash
 pie install apcu/apcu
 pie install pecl/pcov
 pie install phpredis/phpredis
-
-# PHP Dependencies
-composer global require laravel/installer
 
 # Apps
 brew install --cask \

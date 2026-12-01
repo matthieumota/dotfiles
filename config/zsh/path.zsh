@@ -6,7 +6,8 @@ for dir in \
     $HOME/.cargo/bin \
     $HOME/go/bin \
     /opt/homebrew/opt/rustup/bin \
-    /opt/homebrew/opt/libpq/bin
+    /opt/homebrew/opt/libpq/bin \
+    $HOME/.laravel/bin
 do
     [ -d $dir ] || continue
     case ":$PATH:" in *":$dir:"*) continue ;; esac

@@ -112,9 +112,6 @@ rustup default stable
 sudo sed -i -E 's/^;(extension=(bcmath|exif|ftp|gd|iconv|intl|mysqli|pdo_mysql|pdo_pgsql|pdo_sqlite|pgsql|soap|sqlite3))$/\1/' /etc/php/php.ini
 sudo sed -i -E 's/^;(extension=)/\1/' /etc/php/conf.d/apcu.ini /etc/php/conf.d/igbinary.ini /etc/php/conf.d/redis.ini
 
-# PHP Dependencies
-composer global require laravel/installer
-
 # Apps
 sudo pacman -S \
      discord \
@@ -168,6 +165,9 @@ curl -fsSL https://gh.io/copilot-install | bash
 curl -fsSL https://opencode.ai/v2/install | bash
 curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 curl -fsSL https://claude.ai/install.sh | bash
+
+# Laravel CLI
+curl -fsSL https://laravel.com/install.sh | LARAVEL_CLI_NO_MODIFY_PATH=1 sh
 
 curl -fsSL https://releases.herdr.dev/app/install.sh | sh
 
