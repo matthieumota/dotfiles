@@ -126,6 +126,9 @@ sudo pacman -S \
 # Docker
 sudo usermod -aG docker $USER
 
+# Services
+sudo systemctl enable bluetooth sddm docker.socket
+
 # Yay
 if ! command -v yay >/dev/null 2>&1; then
     git clone https://aur.archlinux.org/yay-bin.git /tmp/yay-bin
@@ -161,8 +164,8 @@ mise use -g node
 export SHELL=$(command -v zsh)
 
 # Install AI agents
-curl -fsSL https://gh.io/copilot-install | bash
-curl -fsSL https://opencode.ai/v2/install | bash
+# curl -fsSL https://gh.io/copilot-install | bash
+# curl -fsSL https://opencode.ai/v2/install | bash
 curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 curl -fsSL https://claude.ai/install.sh | bash
 
@@ -186,6 +189,7 @@ ln -sfn $HOME/.dotfiles/config/git/.gitconfig $HOME/.gitconfig
 ln -sfn $HOME/.dotfiles/config/git/.gitignore_global $HOME/.gitignore_global
 git config --file $HOME/.gitconfig.local gpg.ssh.program /opt/1Password/op-ssh-sign
 ln -sfn $HOME/.dotfiles/config/hypr $HOME/.config/hypr
+mkdir -p $HOME/.config/lazygit
 ln -sfn $HOME/.dotfiles/config/lazygit/config.yml $HOME/.config/lazygit/config.yml
 ln -sfn $HOME/.dotfiles/config/nvim $HOME/.config/nvim
 ln -sfn $HOME/.dotfiles/config/quickshell $HOME/.config/quickshell
@@ -196,10 +200,10 @@ ln -sfn $HOME/.dotfiles/config/zsh/aliases.zsh $HOME/.oh-my-zsh/custom/aliases.z
 ln -sfn $HOME/.dotfiles/config/zsh/fzf.zsh $HOME/.oh-my-zsh/custom/fzf.zsh
 curl -fsSL https://raw.githubusercontent.com/junegunn/fzf-git.sh/main/fzf-git.sh -o $HOME/.oh-my-zsh/custom/fzf-git.zsh
 ln -sfn $HOME/.dotfiles/config/zsh/path.zsh $HOME/.zshenv
-mkdir -p $HOME/.claude $HOME/.codex $HOME/.config/opencode
+mkdir -p $HOME/.claude $HOME/.codex # $HOME/.config/opencode
 ln -sfn $HOME/.dotfiles/config/agents/AGENTS.md $HOME/.claude/CLAUDE.md
 ln -sfn $HOME/.dotfiles/config/agents/AGENTS.md $HOME/.codex/AGENTS.md
-ln -sfn $HOME/.dotfiles/config/agents/AGENTS.md $HOME/.config/opencode/AGENTS.md
+# ln -sfn $HOME/.dotfiles/config/agents/AGENTS.md $HOME/.config/opencode/AGENTS.md
 [ -f $HOME/.claude/settings.json ] || echo '{}' > $HOME/.claude/settings.json
 echo "$(jq '.attribution = {"commit": "", "pr": ""}' $HOME/.claude/settings.json)" > $HOME/.claude/settings.json
 
