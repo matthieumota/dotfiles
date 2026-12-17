@@ -37,7 +37,7 @@ fi
 echo -e "▶️  Check npm update\n"
 ncu -g
 echo -e "▶️  Check composer update\n"
-composer global outdated
+COMPOSER_ALLOW_SUPERUSER=1 composer global outdated
 echo -e "▶️  Check mise update\n"
 mise outdated
 echo -e "▶️  Check rust and cargo update\n"
