@@ -67,6 +67,7 @@ sudo pacman -S \
      noto-fonts-emoji \
      nss-mdns \
      nvidia-open \
+     openssh \
      pavucontrol \
      pipewire-pulse \
      qt6-imageformats \
