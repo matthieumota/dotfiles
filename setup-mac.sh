@@ -112,6 +112,9 @@ brew install --cask \
      visual-studio-code \
      windows-app
 
+# Docker
+orb config set docker.expose_ports_to_lan false
+
 # Dotfiles
 ln -sfn $HOME/.dotfiles/config/ghostty $HOME/.config/ghostty
 ln -sfn $HOME/.dotfiles/config/git/.gitconfig $HOME/.gitconfig
