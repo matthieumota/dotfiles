@@ -124,6 +124,12 @@ sudo pacman -S \
      virt-manager
 
 # Docker
+sudo install -D -m 644 /dev/stdin /etc/docker/daemon.json << 'EOF'
+{
+    "ip": "127.0.0.1",
+    "default-network-opts": {"bridge": {"com.docker.network.bridge.host_binding_ipv4": "127.0.0.1"}}
+}
+EOF
 sudo usermod -aG docker $USER
 
 # Services
