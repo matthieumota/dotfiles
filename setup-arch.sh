@@ -81,6 +81,7 @@ sudo pacman -S \
      system-config-printer \
      tmux \
      ttf-jetbrains-mono-nerd \
+     ufw \
      wireguard-tools \
      wl-clipboard \
      wtype \
@@ -132,8 +133,12 @@ sudo install -D -m 644 /dev/stdin /etc/docker/daemon.json << 'EOF'
 EOF
 sudo usermod -aG docker $USER
 
+# Setup UFW
+sudo ufw allow in on wg0 to any port 22
+sudo ufw --force enable
+
 # Services
-sudo systemctl enable bluetooth sddm docker.socket
+sudo systemctl enable bluetooth sddm docker.socket ufw
 
 # Yay
 if ! command -v yay >/dev/null 2>&1; then
