@@ -28,6 +28,7 @@ brew install \
      lazydocker \
      lazygit \
      lazysql \
+     lizardbyte/homebrew/sunshine \
      mas \
      mole \
      ncdu \
