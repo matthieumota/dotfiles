@@ -16,7 +16,7 @@ Text {
   font.family: "monospace"
   font.pixelSize: 12
   text: {
-    if (!volume.audio) return ""
+    if (!volume.sink || !volume.audio) return ""
     var isBluetooth = volume.sink.properties["device.api"] === "bluez5"
     var bt = isBluetooth ? " " : ""
     if (volume.audio.muted) return bt + "󰖁"
