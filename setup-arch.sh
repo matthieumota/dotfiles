@@ -83,6 +83,7 @@ sudo pacman -S \
      tmux \
      ttf-jetbrains-mono-nerd \
      ufw \
+     wayvnc \
      wireguard-tools \
      wl-clipboard \
      wtype \
