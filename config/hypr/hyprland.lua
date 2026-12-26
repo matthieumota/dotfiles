@@ -75,10 +75,6 @@ local menu        = "qs ipc call launcher toggle"
 
 hl.on("hyprland.start", function ()
     hl.exec_cmd("/home/matthieu/.dotfiles/bin/qs-supervisor")
-    hl.exec_cmd("nm-applet")
-    hl.exec_cmd("blueman-applet")
-    hl.exec_cmd("systemctl --user start hypridle")
-    hl.exec_cmd("systemctl --user start hyprpolkitagent")
 end)
 
 
@@ -90,8 +86,6 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("GTK_IM_MODULE", "simple")
-hl.env("SSH_AUTH_SOCK", "/run/user/1000/gcr/ssh")
 
 
 -----------------------
@@ -305,7 +299,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("if systemctl --user -q is-active 'wayland-wm@*.service'; then uwsm stop; else command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'; fi"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))

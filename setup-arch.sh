@@ -83,6 +83,7 @@ sudo pacman -S \
      tmux \
      ttf-jetbrains-mono-nerd \
      ufw \
+     uwsm \
      wayvnc \
      wireguard-tools \
      wl-clipboard \
@@ -141,6 +142,7 @@ sudo ufw --force enable
 
 # Services
 sudo systemctl enable bluetooth sddm docker.socket ufw cups.socket avahi-daemon
+systemctl --user enable hypridle hyprpolkitagent
 
 # Yay
 if ! command -v yay >/dev/null 2>&1; then
@@ -209,6 +211,7 @@ ln -sfn $HOME/.dotfiles/config/quickshell $HOME/.config/quickshell
 ln -sfn $HOME/.dotfiles/config/spotify-launcher.conf $HOME/.config/spotify-launcher.conf
 ln -sfn $HOME/.dotfiles/config/starship.toml $HOME/.config/starship.toml
 ln -sfn $HOME/.dotfiles/config/tmux $HOME/.config/tmux
+ln -sfn $HOME/.dotfiles/config/uwsm $HOME/.config/uwsm
 ln -sfn $HOME/.dotfiles/config/zsh/aliases.zsh $HOME/.oh-my-zsh/custom/aliases.zsh
 ln -sfn $HOME/.dotfiles/config/zsh/fzf.zsh $HOME/.oh-my-zsh/custom/fzf.zsh
 curl -fsSL https://raw.githubusercontent.com/junegunn/fzf-git.sh/main/fzf-git.sh -o $HOME/.oh-my-zsh/custom/fzf-git.zsh
