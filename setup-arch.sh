@@ -140,7 +140,7 @@ sudo ufw allow in on wg0 to any port 22
 sudo ufw --force enable
 
 # Services
-sudo systemctl enable bluetooth sddm docker.socket ufw
+sudo systemctl enable bluetooth sddm docker.socket ufw cups.socket avahi-daemon
 
 # Yay
 if ! command -v yay >/dev/null 2>&1; then
