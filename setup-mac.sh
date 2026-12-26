@@ -38,7 +38,6 @@ brew install \
      starship \
      symfony-cli \
      tmux \
-     wireguard-tools \
      yazi
 
 # Development
@@ -112,6 +111,8 @@ brew install --cask \
      spotify \
      visual-studio-code \
      windows-app
+
+open 'macappstore://apps.apple.com/app/wireguard/id1451685025'
 
 # Docker
 orb config set docker.expose_ports_to_lan false

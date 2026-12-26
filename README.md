@@ -52,14 +52,17 @@ ssh -L 3307:localhost:3306 -N cloud@1.2.3.4
 
 ## VPN
 
-My dev server prints a client config with `vpn arch`, to paste on the client :
+My dev server prints a client config with `vpn arch`, to paste on the client, on Arch Linux :
 
 ```bash
-sudo nano /etc/wireguard/wg0.conf      # paste the config here, /opt/homebrew/etc/wireguard on macOS
+sudo nano /etc/wireguard/wg0.conf      # paste the config here
 sudo chmod 600 /etc/wireguard/wg0.conf
 sudo wg-quick up wg0                   # wg-quick down wg0 to stop
+sudo systemctl enable wg-quick@wg0     # turn it on at each boot
 ssh matthieu@10.8.0.1
 ```
+
+On macOS, import the config in the Wireguard app, check On-Demand for Wi-Fi and Ethernet, and activate it once.
 
 On iOS, scan the QR code printed by `vpn` with the Wireguard app.
 
