@@ -180,7 +180,7 @@ export SHELL=$(command -v zsh)
 
 # Install AI agents
 # curl -fsSL https://gh.io/copilot-install | bash
-# curl -fsSL https://opencode.ai/v2/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 curl -fsSL https://claude.ai/install.sh | bash
 
@@ -216,10 +216,10 @@ ln -sfn $HOME/.dotfiles/config/zsh/aliases.zsh $HOME/.oh-my-zsh/custom/aliases.z
 ln -sfn $HOME/.dotfiles/config/zsh/fzf.zsh $HOME/.oh-my-zsh/custom/fzf.zsh
 curl -fsSL https://raw.githubusercontent.com/junegunn/fzf-git.sh/main/fzf-git.sh -o $HOME/.oh-my-zsh/custom/fzf-git.zsh
 ln -sfn $HOME/.dotfiles/config/zsh/path.zsh $HOME/.zshenv
-mkdir -p $HOME/.claude $HOME/.codex # $HOME/.config/opencode
+mkdir -p $HOME/.claude $HOME/.codex $HOME/.config/opencode
 ln -sfn $HOME/.dotfiles/config/agents/AGENTS.md $HOME/.claude/CLAUDE.md
 ln -sfn $HOME/.dotfiles/config/agents/AGENTS.md $HOME/.codex/AGENTS.md
-# ln -sfn $HOME/.dotfiles/config/agents/AGENTS.md $HOME/.config/opencode/AGENTS.md
+ln -sfn $HOME/.dotfiles/config/agents/AGENTS.md $HOME/.config/opencode/AGENTS.md
 [ -f $HOME/.claude/settings.json ] || echo '{}' > $HOME/.claude/settings.json
 echo "$(jq '.attribution = {"commit": "", "pr": ""}' $HOME/.claude/settings.json)" > $HOME/.claude/settings.json
 
