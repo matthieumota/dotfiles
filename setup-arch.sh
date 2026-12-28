@@ -69,6 +69,7 @@ sudo pacman -S \
      nvidia-open \
      openssh \
      pavucontrol \
+     pipewire-alsa \
      pipewire-pulse \
      qt6-imageformats \
      quickshell \
