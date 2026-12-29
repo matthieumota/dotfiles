@@ -36,6 +36,7 @@ brew install \
      pkgconf \
      ripgrep \
      starship \
+     stress-ng \
      symfony-cli \
      tmux \
      yazi

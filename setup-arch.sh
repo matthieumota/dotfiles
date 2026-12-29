@@ -79,6 +79,7 @@ sudo pacman -S \
      sddm \
      slurp \
      starship \
+     stress-ng \
      sushi \
      system-config-printer \
      tmux \
