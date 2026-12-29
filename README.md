@@ -103,6 +103,8 @@ qemu-system-x86_64 -enable-kvm -machine q35 \
     -boot once=d
 ```
 
+Run it after installation without the last two lines.
+
 We can also mount a partition from qcow2 image :
 
 ```bash
@@ -111,28 +113,15 @@ sudo qemu-nbd -c /dev/nbd0 test.qcow2
 sudo qemu-nbd -d /dev/nbd0
 ```
 
-Run guest after installation :
-
-```bash
-qemu-system-x86_64 -enable-kvm -machine q35 \
-    -cpu host -smp 4 -m 4G -device virtio-vga-gl -display gtk,gl=on -audio pa,model=hda \
-    -netdev tap,id=net0,ifname=tap0,script=no,downscript=no \
-    -device virtio-net,netdev=net0 \
-    -drive file=test.qcow2,format=qcow2,if=virtio
-```
-
 An ISO booting in UEFI only, like [Omarchy](https://omarchy.org), needs the OVMF firmware, its code shared and its variables copied for each guest, where it keeps its boot entries :
 
 ```bash
-qemu-img create -f qcow2 omarchy.qcow2 50G
 cp /usr/share/edk2/x64/OVMF_VARS.4m.fd omarchy.vars
-qemu-system-x86_64 -enable-kvm -machine q35 \
-    -cpu host -smp 4 -m 8G -device virtio-vga-gl -display gtk,gl=on -audio pa,model=hda \
-    -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd \
-    -drive if=pflash,format=raw,file=omarchy.vars \
-    -drive file=omarchy.qcow2,format=qcow2,if=virtio \
-    -cdrom ~/Téléchargements/omarchy-4.5.0-x86.iso \
-    -boot once=d
 ```
 
-Run it after installation without the last two lines.
+Then add these options to the same command, with `-m 8G` for Omarchy :
+
+```bash
+    -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd \
+    -drive if=pflash,format=raw,file=omarchy.vars \
+```
