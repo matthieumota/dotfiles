@@ -28,7 +28,6 @@ brew install \
      lazydocker \
      lazygit \
      lazysql \
-     lizardbyte/homebrew/sunshine \
      mas \
      mole \
      ncdu \
@@ -113,6 +112,8 @@ brew install --cask \
      windows-app
 
 open 'macappstore://apps.apple.com/app/wireguard/id1451685025'
+
+curl -fsSL https://github.com/LewisOrton/tailremote/releases/latest/download/TailRemote-arm64.tar.xz | tar -xJ -C /Applications
 
 # Docker
 orb config set docker.expose_ports_to_lan false
