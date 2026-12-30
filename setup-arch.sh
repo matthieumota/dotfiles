@@ -167,7 +167,8 @@ yay -S \
      limine-mkinitcpio-hook \
      php-pcov \
      symfony-cli-bin \
-     visual-studio-code-bin
+     visual-studio-code-bin \
+     wlrctl
 
 # Oh My Zsh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
