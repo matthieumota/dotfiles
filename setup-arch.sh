@@ -86,7 +86,6 @@ sudo pacman -S \
      ttf-jetbrains-mono-nerd \
      ufw \
      uwsm \
-     wayvnc \
      wireguard-tools \
      wl-clipboard \
      wtype \
@@ -193,6 +192,11 @@ curl -fsSL https://releases.herdr.dev/app/install.sh | sh
 
 # Terminal browser
 curl -fsSL https://terminal-browser.sh/install | bash
+
+# Screen in a browser
+curl -fsSLo /tmp/tailremote.pkg.tar.zst https://github.com/LewisOrton/tailremote/releases/latest/download/tailremote-x86_64.pkg.tar.zst
+sudo pacman -U /tmp/tailremote.pkg.tar.zst
+rm /tmp/tailremote.pkg.tar.zst
 
 # Clean
 yay -Yc
